@@ -1,6 +1,11 @@
 # techloq-prxy
+
+> [!WARNING]
+> this repo is currently proxy only-no bot detection avoidance currently in place
+and therefore
 > [!CAUTION]
 > this proxy will not override reCAPTCHA in all cases
+> for getting around bot blockers, see niespodd/browser-fingerprinting
 
 Small Cloudflare Workers that sit between your browser and a website, so every request the page makes goes through your own Worker first. One Worker per site, each about 100 lines, no dependencies.
 
