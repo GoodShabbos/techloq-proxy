@@ -1,5 +1,9 @@
 # techloq-prxy
 
+> [!NOTE]
+> This is designed to evade Techloq but may work with other filters yet untested.
+
+
 Small Cloudflare Workers that sit between your browser and a website, so every request the page makes goes through your own Worker first. One Worker per site, each about 100 lines, no dependencies.
 
 Licensed under the [MIT License](LICENSE). The license covers this code only, not the sites it connects to or their terms of service.
