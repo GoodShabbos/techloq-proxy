@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "URL Redirect to Proxy",
+  "version": "1.0",
+  "description": "Redirects a source URL to a proxy/worker URL",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["*://SOURCE_DOMAIN.com/*"],
+  "declarative_net_request": {
+    "rule_resources": [{
+      "id": "ruleset_1",
+      "enabled": true,
+      "path": "rules.json"
+    }]
+  }
+}
