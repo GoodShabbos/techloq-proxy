@@ -1,24 +1,8 @@
-# prxy
+# techloq-prxy
 
 Small Cloudflare Workers that sit between your browser and a website, so every request the page makes goes through your own Worker first. One Worker per site, each about 100 lines, no dependencies.
 
-| Folder | Site | State |
-|---|---|---|
-| `whatsapp/` | WhatsApp Web | The most complete. Login, text, sending images and video work. Downloading some received photos was still failing when this was written |
-| `snapchat/` | Snapchat Web | Pages and login screen load. Login not tested. Sign-up is refused by Snapchat's proxy detection |
-| `tiktok/` | TikTok Web | Home page loads and video plays. Login not tested |
-| `spotify-search/` | Spotify search (not a proxy) | A search page backed by Spotify's official Web API. Needs a client id and secret |
-
 Licensed under the [MIT License](LICENSE). The license covers this code only, not the sites it connects to or their terms of service.
-
-## Only use this for your own accounts
-
-A Worker like this sees everything that passes through it, including cookies and logins.
-
-- Deploy it to **your own** Cloudflare account and keep the URL private. Anyone who knows the URL can use it.
-- It only forwards to the site's own hosts (see the `OK` pattern in each `index.js`), but it is still an open relay for those hosts.
-- Check each site's terms of service. Several sites forbid third-party clients or proxies.
-- It does not, and should not be changed to, get around CAPTCHAs, bot detection or content filters. See "Known limits".
 
 ## How it works
 
@@ -52,17 +36,6 @@ npm test
 ```
 
 If your login has several Cloudflare accounts, uncomment `account_id` in the `wrangler.toml` you are deploying, or set the `CLOUDFLARE_ACCOUNT_ID` environment variable. For automation, use a scoped API token in `CLOUDFLARE_API_TOKEN`. Never write a token into a file in this repo.
-
-### Spotify search
-
-```bash
-cd spotify-search
-npx wrangler secret put SPOTIFY_CLIENT_ID
-npx wrangler secret put SPOTIFY_CLIENT_SECRET
-npx wrangler deploy
-```
-
-Create the client id and secret at https://developer.spotify.com/dashboard. The page searches tracks, albums, artists and playlists and links to Spotify. It does not download or play anything.
 
 ## Adding another site
 
