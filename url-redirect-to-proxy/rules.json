@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": { "url": "https://YOUR_WORKER.YOUR_SUBDOMAIN.workers.dev" }
+    },
+    "condition": {
+      "urlFilter": "||SOURCE_DOMAIN.com",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]
