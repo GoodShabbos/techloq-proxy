@@ -1,0 +1,16 @@
+{
+  "name": "prxy",
+  "private": true,
+  "license": "MIT",
+  "description": "Cloudflare Worker reverse proxies for WhatsApp Web, Snapchat Web and TikTok Web, plus a Spotify search page",
+  "scripts": {
+    "test": "node whatsapp/hook.test.js whatsapp/index.js",
+    "deploy:whatsapp": "wrangler deploy --config whatsapp/wrangler.toml",
+    "deploy:snapchat": "wrangler deploy --config snapchat/wrangler.toml",
+    "deploy:tiktok": "wrangler deploy --config tiktok/wrangler.toml",
+    "deploy:spotify-search": "wrangler deploy --config spotify-search/wrangler.toml"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
