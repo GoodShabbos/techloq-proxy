@@ -1,1 +1,5 @@
-
+﻿name = "whatsapp"
+main = "index.js"
+compatibility_date = "2025-01-01"
+# Only needed if your Cloudflare login has several accounts:
+# account_id = "<your account id>"
