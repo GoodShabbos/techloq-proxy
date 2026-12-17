@@ -49,9 +49,9 @@ Then deploy, open the site, and watch the browser console and `npx wrangler tail
 
 ## Known limits
 
-- **Chrome may show "Dangerous site".** Google Safe Browsing flags login pages served from a different domain as phishing. A proxy is exactly that. A custom domain you own can reduce it; it is not a fix.
-- **CAPTCHAs and bot detection.** reCAPTCHA is tied to the site's domain and fails behind a proxy. Account creation is often refused outright ("couldn't create your account, turn off your VPN"). Create accounts on the real site or app, then log in through the Worker.
-- **Content filters.** A school, work or family filter that routes your traffic can make sites see you as a VPN. That is up to whoever manages the filter.
-- **Request signing.** Some sites (TikTok especially) sign requests with scripts that break when the page is served from another domain.
+- **Chrome may show "Dangerous site".** Google Safe Browsing may flag login pages served from a different domain as phishing. A custom domain can reduce the chance of this.
+- **CAPTCHAs and bot detection.** reCAPTCHA is tied to the site's domain and fails behind a proxy.
+- **Content filters.** A filter that routes your traffic can make sites see you as a VPN.
+- **Request signing.** Some sites sign requests with scripts that break when the page is served from another domain.
 - **Cloudflare limits.** Only standard ports work (no `:5222`), and the free plan caps requests per day.
 - **No permessage-deflate** on relayed websockets; the Worker strips that extension.
